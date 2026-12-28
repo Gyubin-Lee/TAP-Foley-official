@@ -1,0 +1,135 @@
+{
+  "type": "OBJECT",
+  "properties": {
+    "sample_id": {
+      "type": "STRING"
+    },
+    "source_caption": {
+      "type": "STRING"
+    },
+    "source_temporal": {
+      "type": "OBJECT",
+      "properties": {
+        "axis1": {
+          "type": "STRING",
+          "enum": [
+            "continuous_or_stream",
+            "ringing_decay",
+            "sharp_hit",
+            "short_burst",
+            "sustained_event"
+          ]
+        },
+        "axis2": {
+          "type": "STRING",
+          "enum": [
+            "continuous_no_clear_onsets",
+            "dense_texture",
+            "isolated_once",
+            "repeated_irregular",
+            "repeated_regular",
+            "sparse_irregular"
+          ]
+        },
+        "confidence": {
+          "type": "STRING",
+          "enum": [
+            "high",
+            "low",
+            "medium"
+          ]
+        },
+        "audio_evidence": {
+          "type": "STRING"
+        }
+      },
+      "required": [
+        "axis1",
+        "axis2",
+        "confidence",
+        "audio_evidence"
+      ],
+      "propertyOrdering": [
+        "axis1",
+        "axis2",
+        "confidence",
+        "audio_evidence"
+      ]
+    },
+    "targets": {
+      "type": "ARRAY",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "OBJECT",
+        "properties": {
+          "rank": {
+            "type": "INTEGER"
+          },
+          "target_caption": {
+            "type": "STRING"
+          },
+          "axis1": {
+            "type": "STRING",
+            "enum": [
+              "continuous_or_stream",
+              "ringing_decay",
+              "sharp_hit",
+              "short_burst",
+              "sustained_event"
+            ]
+          },
+          "axis2": {
+            "type": "STRING",
+            "enum": [
+              "continuous_no_clear_onsets",
+              "dense_texture",
+              "isolated_once",
+              "repeated_irregular",
+              "repeated_regular",
+              "sparse_irregular"
+            ]
+          },
+          "temporal_match": {
+            "type": "STRING",
+            "enum": [
+              "compatible",
+              "exact"
+            ]
+          },
+          "reason": {
+            "type": "STRING"
+          }
+        },
+        "required": [
+          "rank",
+          "target_caption",
+          "axis1",
+          "axis2",
+          "temporal_match",
+          "reason"
+        ],
+        "propertyOrdering": [
+          "rank",
+          "target_caption",
+          "axis1",
+          "axis2",
+          "temporal_match",
+          "reason"
+        ]
+      }
+    }
+  },
+  "required": [
+    "sample_id",
+    "source_caption",
+    "source_temporal",
+    "targets"
+  ],
+  "propertyOrdering": [
+    "sample_id",
+    "source_caption",
+    "source_temporal",
+    "targets"
+  ]
+}

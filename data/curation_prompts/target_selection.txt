@@ -1,0 +1,30 @@
+Analyze primarily the supplied audio, using the source caption only to identify which audible event matters.
+Source sample_id: {sample_id}
+Source caption (copy exactly): {source_caption}
+
+Axis 1, shape of one event (choose exactly one):
+- sharp_hit: near-instant attack with little body or tail
+- short_burst: bounded brief event with audible body but no prominent ring
+- ringing_decay: bounded excitation followed by salient resonant decay
+- sustained_event: one bounded event held for a meaningful duration, with onset and offset
+- continuous_or_stream: ongoing flow, drone, texture, or stream without a useful single-event envelope
+
+Axis 2, how events populate the whole clip (choose exactly one):
+- isolated_once: one salient occurrence
+- sparse_irregular: a small number of loose separated occurrences; repetition is not dominant
+- repeated_regular: clearly recurring events with approximately regular spacing
+- repeated_irregular: clearly recurring, countable events with irregular spacing; repetition is dominant
+- dense_texture: many rapid or overlapping micro-events merging into a texture
+- continuous_no_clear_onsets: persistent activity without separable salient onsets
+
+Return exactly ten ranked counterfactual targets. Copy every target verbatim from the frozen vocabulary below. Exclude the source itself, punctuation variants, synonyms, and the same audible identity. Prefer exact two-axis matches; otherwise use compatible. Keep identities diverse and recognizable. Report expected axes and exact/compatible for every target. Do not invent or repair vocabulary entries. The audio_evidence must describe concrete heard properties of this query clip (such as count, spacing, duration, attack, or decay).
+
+Few-shot JSON examples (format demonstrations; do not copy their targets blindly):
+{examples}
+
+Frozen vocabulary:
+{vocabulary}
+
+Return one JSON object only, with exactly these keys and structure:
+{"sample_id":"{sample_id}","source_caption":"{source_caption}","source_temporal":{"axis1":"...","axis2":"...","confidence":"low|medium|high","audio_evidence":"one concise clip-grounded sentence"},"targets":[{"rank":1,"target_caption":"...","axis1":"...","axis2":"...","temporal_match":"exact|compatible","reason":"one concise sentence"}, ... rank 10]}
+Do not include markdown, hidden reasoning, or extra keys.

@@ -1,0 +1,4 @@
+Sample ID: "{sample_id}"
+Reference caption: "{caption}"
+
+Review the attached silent video over its full duration. Evaluate the three structural failure flags and three source-validity criteria in one response using the system definitions.

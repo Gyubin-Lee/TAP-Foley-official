@@ -1,0 +1,4 @@
+Sample ID: "{sample_id}"
+Reference caption: "{caption}"
+
+Review the attached original audio-video clip over its full duration. Evaluate only audio_video_correspondence using the system definition.

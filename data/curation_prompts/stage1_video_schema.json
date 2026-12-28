@@ -1,0 +1,151 @@
+{
+  "type": "OBJECT",
+  "properties": {
+    "sample_id": {
+      "type": "STRING"
+    },
+    "caption": {
+      "type": "STRING"
+    },
+    "intro_or_outro": {
+      "type": "OBJECT",
+      "properties": {
+        "answer": {
+          "type": "STRING",
+          "enum": [
+            "no",
+            "uncertain",
+            "yes"
+          ]
+        },
+        "evidence": {
+          "type": "STRING"
+        }
+      },
+      "required": [
+        "answer",
+        "evidence"
+      ]
+    },
+    "unrelated_internal_scene": {
+      "type": "OBJECT",
+      "properties": {
+        "answer": {
+          "type": "STRING",
+          "enum": [
+            "no",
+            "uncertain",
+            "yes"
+          ]
+        },
+        "evidence": {
+          "type": "STRING"
+        }
+      },
+      "required": [
+        "answer",
+        "evidence"
+      ]
+    },
+    "multiple_scenes_in_frame": {
+      "type": "OBJECT",
+      "properties": {
+        "answer": {
+          "type": "STRING",
+          "enum": [
+            "no",
+            "uncertain",
+            "yes"
+          ]
+        },
+        "evidence": {
+          "type": "STRING"
+        }
+      },
+      "required": [
+        "answer",
+        "evidence"
+      ]
+    },
+    "captioned_source_identifiability": {
+      "type": "OBJECT",
+      "properties": {
+        "answer": {
+          "type": "STRING",
+          "enum": [
+            "no",
+            "uncertain",
+            "yes"
+          ]
+        },
+        "evidence": {
+          "type": "STRING"
+        }
+      },
+      "required": [
+        "answer",
+        "evidence"
+      ]
+    },
+    "sound_producing_activity": {
+      "type": "OBJECT",
+      "properties": {
+        "answer": {
+          "type": "STRING",
+          "enum": [
+            "no",
+            "uncertain",
+            "yes"
+          ]
+        },
+        "evidence": {
+          "type": "STRING"
+        }
+      },
+      "required": [
+        "answer",
+        "evidence"
+      ]
+    },
+    "unique_active_sound_source": {
+      "type": "OBJECT",
+      "properties": {
+        "answer": {
+          "type": "STRING",
+          "enum": [
+            "no",
+            "uncertain",
+            "yes"
+          ]
+        },
+        "evidence": {
+          "type": "STRING"
+        }
+      },
+      "required": [
+        "answer",
+        "evidence"
+      ]
+    }
+  },
+  "required": [
+    "sample_id",
+    "caption",
+    "intro_or_outro",
+    "unrelated_internal_scene",
+    "multiple_scenes_in_frame",
+    "captioned_source_identifiability",
+    "sound_producing_activity",
+    "unique_active_sound_source"
+  ],
+  "propertyOrdering": [
+    "sample_id",
+    "caption",
+    "intro_or_outro",
+    "unrelated_internal_scene",
+    "multiple_scenes_in_frame",
+    "captioned_source_identifiability",
+    "sound_producing_activity",
+    "unique_active_sound_source"
+  ]
+}

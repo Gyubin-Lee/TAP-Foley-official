@@ -1,0 +1,56 @@
+{
+  "type": "OBJECT",
+  "properties": {
+    "sample_id": {
+      "type": "STRING"
+    },
+    "caption": {
+      "type": "STRING"
+    },
+    "audio_video_correspondence": {
+      "type": "OBJECT",
+      "properties": {
+        "answer": {
+          "type": "STRING",
+          "enum": [
+            "no",
+            "uncertain",
+            "yes"
+          ]
+        },
+        "evidence": {
+          "type": "STRING"
+        },
+        "intervals_sec": {
+          "type": "ARRAY",
+          "items": {
+            "type": "ARRAY",
+            "items": {
+              "type": "NUMBER"
+            }
+          }
+        }
+      },
+      "required": [
+        "answer",
+        "evidence",
+        "intervals_sec"
+      ],
+      "propertyOrdering": [
+        "answer",
+        "evidence",
+        "intervals_sec"
+      ]
+    }
+  },
+  "required": [
+    "sample_id",
+    "caption",
+    "audio_video_correspondence"
+  ],
+  "propertyOrdering": [
+    "sample_id",
+    "caption",
+    "audio_video_correspondence"
+  ]
+}

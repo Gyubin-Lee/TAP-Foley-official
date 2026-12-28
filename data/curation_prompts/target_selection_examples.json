@@ -1,0 +1,275 @@
+[
+  {
+    "source_caption": "playing acoustic guitar",
+    "source_temporal": {
+      "axis1": "ringing_decay",
+      "axis2": "repeated_irregular",
+      "confidence": "high",
+      "audio_evidence": "Several plucked notes recur at uneven intervals, each with a resonant decay."
+    },
+    "targets": [
+      {
+        "rank": 1,
+        "target_caption": "playing electric guitar",
+        "axis1": "ringing_decay",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing electric guitar can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 2,
+        "target_caption": "playing ukulele",
+        "axis1": "ringing_decay",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing ukulele can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 3,
+        "target_caption": "playing bass guitar",
+        "axis1": "ringing_decay",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing bass guitar can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 4,
+        "target_caption": "playing steel guitar, slide guitar",
+        "axis1": "ringing_decay",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing steel guitar, slide guitar can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 5,
+        "target_caption": "playing mandolin",
+        "axis1": "ringing_decay",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing mandolin can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 6,
+        "target_caption": "playing banjo",
+        "axis1": "ringing_decay",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing banjo can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 7,
+        "target_caption": "playing harp",
+        "axis1": "ringing_decay",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing harp can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 8,
+        "target_caption": "playing zither",
+        "axis1": "ringing_decay",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing zither can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 9,
+        "target_caption": "playing sitar",
+        "axis1": "ringing_decay",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing sitar can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 10,
+        "target_caption": "playing violin, fiddle",
+        "axis1": "ringing_decay",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing violin, fiddle can reproduce the demonstrated attacks and clip-level pattern."
+      }
+    ]
+  },
+  {
+    "source_caption": "playing badminton",
+    "source_temporal": {
+      "axis1": "sharp_hit",
+      "axis2": "repeated_irregular",
+      "confidence": "high",
+      "audio_evidence": "Countable racket impacts recur throughout the clip with uneven gaps."
+    },
+    "targets": [
+      {
+        "rank": 1,
+        "target_caption": "playing tennis",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing tennis can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 2,
+        "target_caption": "playing table tennis",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing table tennis can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 3,
+        "target_caption": "playing squash",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing squash can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 4,
+        "target_caption": "playing volleyball",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing volleyball can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 5,
+        "target_caption": "basketball bounce",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "basketball bounce can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 6,
+        "target_caption": "golf driving",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "golf driving can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 7,
+        "target_caption": "playing darts",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing darts can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 8,
+        "target_caption": "striking pool",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "striking pool can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 9,
+        "target_caption": "mouse clicking",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "mouse clicking can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 10,
+        "target_caption": "people finger snapping",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "people finger snapping can reproduce the demonstrated attacks and clip-level pattern."
+      }
+    ]
+  },
+  {
+    "source_caption": "chopping wood",
+    "source_temporal": {
+      "axis1": "sharp_hit",
+      "axis2": "repeated_irregular",
+      "confidence": "high",
+      "audio_evidence": "Dry impacts with very short tails recur many times at non-periodic intervals."
+    },
+    "targets": [
+      {
+        "rank": 1,
+        "target_caption": "hammering nails",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "hammering nails can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 2,
+        "target_caption": "cap gun shooting",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "cap gun shooting can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 3,
+        "target_caption": "woodpecker pecking tree",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "woodpecker pecking tree can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 4,
+        "target_caption": "playing snare drum",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing snare drum can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 5,
+        "target_caption": "playing castanets",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing castanets can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 6,
+        "target_caption": "machine gun shooting",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "machine gun shooting can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 7,
+        "target_caption": "typing on typewriter",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "typing on typewriter can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 8,
+        "target_caption": "people clapping",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "people clapping can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 9,
+        "target_caption": "playing table tennis",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "playing table tennis can reproduce the demonstrated attacks and clip-level pattern."
+      },
+      {
+        "rank": 10,
+        "target_caption": "bowling impact",
+        "axis1": "sharp_hit",
+        "axis2": "repeated_irregular",
+        "temporal_match": "exact",
+        "reason": "bowling impact can reproduce the demonstrated attacks and clip-level pattern."
+      }
+    ]
+  }
+]

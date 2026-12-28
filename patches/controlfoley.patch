@@ -1,0 +1,66 @@
+--- a/controlfoley/inference_utils.py
++++ b/controlfoley/inference_utils.py
+@@ -53,7 +53,23 @@
+     clip_batch_size_multiplier: int = 40,
+     sync_batch_size_multiplier: int = 40,
+     image_input: bool = False,
++    sampling_method: str = "default",
++    source_text: Optional[list[str]] = None,
++    tap_delta: float = 0.3,
+ ) -> torch.Tensor:
++    if sampling_method == "tap-foley":
++        from tap_foley.controlfoley import generate as generate_tap_foley
++        if audio_frames is not None or timbre_frames is not None:
++            raise ValueError("TAP-Foley does not accept reference audio")
++        return generate_tap_foley(
++            clip_video, visual_video, sync_video, text, source_text=source_text,
++            feature_utils=feature_utils, net=net, fm=fm, rng=rng,
++            cfg_strength=cfg_strength, delta=tap_delta, negative_text=negative_text,
++            clip_batch_size_multiplier=clip_batch_size_multiplier,
++            sync_batch_size_multiplier=sync_batch_size_multiplier, image_input=image_input,
++        )
++    if sampling_method != "default":
++        raise ValueError(f"Unknown sampling_method: {sampling_method}")
+     device = feature_utils.device
+     dtype = feature_utils.dtype
+ 
+--- a/demo.py
++++ b/demo.py
+@@ -39,7 +39,15 @@
+     parser.add_argument('--seed', type=int, help='Random seed', default=42)
+     parser.add_argument('--skip_video_composite', action='store_true')
+     parser.add_argument('--mask_away_clip', action='store_true')
++    parser.add_argument('--sampling_method', choices=['default', 'tap-foley'], default='default')
++    parser.add_argument('--source_prompt', type=str, default=None)
++    parser.add_argument('--tap_delta', type=float, default=0.3)
+     args = parser.parse_args()
++    if args.sampling_method == 'tap-foley':
++        if not args.video or not args.prompt or not args.source_prompt:
++            parser.error('--sampling_method tap-foley requires --video, --prompt and --source_prompt')
++        if args.audio or args.negative_prompt or args.mask_away_clip:
++            parser.error('--sampling_method tap-foley does not accept --audio, --negative_prompt or --mask_away_clip')
+     if args.variant not in all_model_cfg:
+         raise ValueError(f'Unknown model variant: {args.variant}')
+     model: ModelConfig = all_model_cfg[args.variant]
+@@ -92,6 +100,9 @@
+                                   mode=model.mode,
+                                   enable_conditions=True,
+                                   need_vae_encoder=False)
++    if args.sampling_method == 'tap-foley':
++        from tap_foley.controlfoley import load_cav_mae_checkpoint
++        load_cav_mae_checkpoint(feature_utils.cav_mae, "./model_weights/ext_weights/cav_mae_st.pth")
+     feature_utils = feature_utils.to(device, dtype).eval()
+ 
+     if video_path is not None:
+@@ -195,7 +206,10 @@
+                       net=net,
+                       fm=fm,
+                       rng=rng,
+-                      cfg_strength=cfg_strength)
++                      cfg_strength=cfg_strength,
++                      sampling_method=args.sampling_method,
++                      source_text=[args.source_prompt] if args.source_prompt else None,
++                      tap_delta=args.tap_delta)
+     audio = audios.float().cpu()[0]
+     end_time = time.time()
+     print("time: {:.2f}s".format(end_time - start_time))
