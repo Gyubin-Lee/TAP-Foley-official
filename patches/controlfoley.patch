@@ -42,17 +42,19 @@
      if args.variant not in all_model_cfg:
          raise ValueError(f'Unknown model variant: {args.variant}')
      model: ModelConfig = all_model_cfg[args.variant]
-@@ -92,6 +100,9 @@
+@@ -92,6 +100,11 @@
                                    mode=model.mode,
                                    enable_conditions=True,
                                    need_vae_encoder=False)
 +    if args.sampling_method == 'tap-foley':
 +        from tap_foley.controlfoley import load_cav_mae_checkpoint
 +        load_cav_mae_checkpoint(feature_utils.cav_mae, "./model_weights/ext_weights/cav_mae_st.pth")
++        # CLAP and MusicGen only encode reference audio, which TAP-Foley does not accept.
++        feature_utils.clap_model = feature_utils.music_model = None
      feature_utils = feature_utils.to(device, dtype).eval()
  
      if video_path is not None:
-@@ -195,7 +206,10 @@
+@@ -195,7 +208,10 @@
                        net=net,
                        fm=fm,
                        rng=rng,

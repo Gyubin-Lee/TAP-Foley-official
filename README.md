@@ -71,6 +71,49 @@ cd TAP-Foley-official
 pip install -e . --no-deps
 ```
 
+### Notes on the upstream environments
+
+The upstream installation commands need these changes at the pinned commits. Create a
+separate Python 3.10 environment for each backbone.
+
+**MMAudio.** `pip install -e .` can upgrade PyTorch and leave an incompatible torchaudio.
+Pin the three packages in the same command:
+
+```bash
+pip install -e . torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 \
+  --extra-index-url https://download.pytorch.org/whl/cu118
+```
+
+**Omni2Sound.** `av==11.0.0` has no Python 3.10 wheel on PyPI, and
+`descript-audiotools==0.7.4` is available only from its GitHub tag. Install `av` with
+conda before any pip package:
+
+```bash
+conda create -n omni2sound -c conda-forge python=3.10 av=11.0.0 ffmpeg
+conda activate omni2sound
+pip install torch==2.1.0 torchaudio==2.1.0 torchvision==0.16.0 \
+  --index-url https://download.pytorch.org/whl/cu121
+sed 's#^descript-audiotools==0.7.4#descript-audiotools @ git+https://github.com/descriptinc/audiotools@0.7.4#' \
+  requirements.txt > requirements-fixed.txt
+pip install -r requirements-fixed.txt
+```
+
+The [Omni2Sound weights](https://huggingface.co/Dalision/Omni2Sound) are gated
+(license: CC BY-NC 4.0). Before you download them, log in to Hugging Face, accept the
+conditions on the model page, and run `huggingface-cli login`.
+
+**ControlFoley.** The CUDA builds of PyTorch are not on PyPI, and `requirements.txt` omits
+`num2words`:
+
+```bash
+pip install -r requirements.txt num2words \
+  --extra-index-url https://download.pytorch.org/whl/cu121
+```
+
+The first run also downloads `facebook/musicgen-style` and other encoders from Hugging Face.
+
+### Patches
+
 The patches target these exact upstream revisions:
 
 | Backend | Commit |
@@ -154,10 +197,14 @@ sampling defaults. Omit native SDE sampler kwargs and negative conditioning.
 `return_latents=True` skips decoding. Precomputed conditioner outputs are accepted
 through `conditioning_tensors` and `source_text_condition`.
 
-A complete single-example runner is provided. Run from the Omni2Sound checkout,
-using features extracted with its official CLIP/Synchformer pipeline:
+A complete single-example runner is provided. Run both commands from the Omni2Sound
+checkout. The first command saves the CLIP and Synchformer features of an `.mp4` file with
+Omni2Sound's own online extractors, as `video.clip.npy` and `video.sync.npy`:
 
 ```bash
+PYTHONPATH="$PWD" python ../TAP-Foley-official/examples/omni2sound_features.py \
+  --video /path/to/video.mp4 --output-dir /path/to
+
 PYTHONPATH="$PWD" python ../TAP-Foley-official/examples/omni2sound.py \
   --model-config weights/omni2sound/vt2a-24-v55vt35-oa15-mq-td15/model_config.json \
   --checkpoint weights/omni2sound/vt2a-24-v55vt35-oa15-mq-td15/checkpoints/model.ckpt \
@@ -165,10 +212,10 @@ PYTHONPATH="$PWD" python ../TAP-Foley-official/examples/omni2sound.py \
   --source 'hammering nails' --target 'dog barking' --output output/tap.wav
 ```
 
-This runner uses a single device with sufficient memory for the full FP32 model.
-For an existing sharded deployment, `tap_foley.omni2sound.sample` accepts a model
+This runner uses a single device. Loading the 18 GiB checkpoint needs about 24 GiB of
+host RAM. For an existing sharded deployment, `tap_foley.omni2sound.sample` accepts a model
 callable and four precomputed branch dictionaries. Device placement remains the
-caller's responsibility. No feature extraction or checkpoint download is bundled.
+caller's responsibility. No checkpoint download is bundled.
 
 ## ControlFoley
 
@@ -182,7 +229,10 @@ python demo.py --video /path/to/video.mp4 \
 ```
 
 `--video`, `--prompt` and `--source_prompt` are required. TAP-Foley does not accept
-`--audio` (reference audio), `--negative_prompt` or `--mask_away_clip`.
+`--audio` (reference audio), `--negative_prompt` or `--mask_away_clip`. With
+`--sampling_method tap-foley`, `demo.py` releases the reference-audio encoders (CLAP and
+MusicGen), which TAP-Foley does not use. The default sampling method keeps them and runs
+out of memory on a 24 GB GPU.
 
 The patched `controlfoley.inference_utils.generate` accepts:
 
@@ -262,6 +312,15 @@ fields and do not load pretrained models. In separate FP32 checks on CPU, the
 projection, the complete 25/100/25-step trajectories on deterministic test fields, and a
 two-step ControlFoley trajectory with pretrained weights match the research samplers
 bit for bit.
+
+The TAP-Foley commands above were also run with the pretrained weights and all sampling
+steps on one NVIDIA GeForce RTX 4090 (24 GB), with one prompt per run:
+
+| Backend | Precision | Peak GPU memory allocated by PyTorch |
+|---|---|---:|
+| MMAudio | BF16 | 5.9 GiB |
+| Omni2Sound | FP32 | 5.6 GiB (feature extraction: 8.6 GiB) |
+| ControlFoley | FP32 | 21.0 GiB (23.0 GiB reserved) |
 
 ## License
 
